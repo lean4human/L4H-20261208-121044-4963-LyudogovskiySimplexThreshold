@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $G_n$ be the graph on all integer partitions of $n$. Two distinct partitions are adjacent if one is obtained from the other by transferring one unit from a positive part occurrence to a distinct part occurrence (possibly a new part), omitting any zero remainder, and reordering the parts.",
+      "id": "partition-graph",
+      "lean_fragment": "def simplexTransfer {n : ℕ} (p q : Nat.Partition n) : Prop :=\n  p ≠ q ∧ ∃ (s : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + simplexPart b + s ∧\n    q.parts = simplexPart a + {b + 1} + s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition $\\lambda\\vdash n$, let $\\dim_{\\mathrm{loc}}(\\lambda)$ denote the largest clique cardinality among cliques containing $\\lambda$, minus one.",
+      "id": "local-dimension",
+      "lean_fragment": "((simplexCliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\},",
+      "id": "exact-layer",
+      "lean_fragment": "Finset.univ.filter (fun p => simplexLocalDimension p = r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau(r)=1+\\frac{r(r+1)}{2}?",
+      "id": "threshold",
+      "lean_fragment": "∀ r : ℕ, simplexThreshold r = simplexTriangular r + 1 ∧\n    IsLeast {n : ℕ | 0 < n ∧ (simplexLayer r n).Nonempty} (simplexTriangular r + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta(n)=\\max\\left\\{r\\in\\mathbb Z_{\\ge 0}:1+\\frac{r(r+1)}{2}\\le n\\right\\}?",
+      "id": "global-maximum",
+      "lean_fragment": "∀ n : ℕ, 0 < n → simplexMaxDimension n =\n    ((Finset.range (n + 1)).filter (fun r => simplexTriangular r + 1 ≤ n)).sup id",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e700eb97855c7dfa5bc29dd4b786b79ea0e24f1",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the attained least positive size of each exact local-dimension layer and the maximum local dimension at every positive size.",
+      "credit": "Fedor B. Lyudogovskiy posed both formulas in arXiv:2603.23228v1 on 24 March 2026. Proposition 3.1 establishes the zero-layer endpoint and Section 5 gives exhaustive computations through size 30. Problem 8.1 of the author's arXiv:2603.29988v1 asks for the same first-occurrence sequence. TrureTuring's separate theorem threshold_result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full target.",
+      "motivation": "The computed first occurrences through size 30 have successive gaps 1 through 7, suggesting the triangular formula.",
+      "statement": "For each positive integer $n$, let $G_n$ be the graph on all integer partitions of $n$. Two distinct partitions are adjacent if one is obtained from the other by transferring one unit from a positive part occurrence to a distinct part occurrence (possibly a new part), omitting any zero remainder, and reordering the parts.\n\nFor a partition $\\lambda\\vdash n$, let $\\dim_{\\mathrm{loc}}(\\lambda)$ denote the largest clique cardinality among cliques containing $\\lambda$, minus one. Define the exact layer and the maximal local dimension by\n$$\nL_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\},\\qquad\n\\Delta(n)=\\max_{\\lambda\\vdash n}\\dim_{\\mathrm{loc}}(\\lambda).\n$$\nDetermine the exact threshold $\\tau(r)=\\min\\{n\\ge 1:L_r(n)\\ne\\varnothing\\}$. Is it true that for every integer $r\\ge 0$ the minimum exists and\n$$\n\\tau(r)=1+\\frac{r(r+1)}{2}?\n$$\nAs also asked in the paper, does one have for every $n\\ge 1$\n$$\n\\Delta(n)=\\max\\left\\{r\\in\\mathbb Z_{\\ge 0}:1+\\frac{r(r+1)}{2}\\le n\\right\\}?\n$$",
+      "title": "Lyudogovskiy’s simplex-layer threshold formula (Conjecture 5.1, Problem 6.1)"
+    },
+    "zh": {
+      "contribution": "目标给出每个精确局部维数层首次出现的最小正规模，并给出每个正规模下的最大局部维数。",
+      "credit": "Fedor B. Lyudogovskiy 在 2026 年 3 月 24 日的 arXiv:2603.23228v1 提出两个公式，证明零层端点，并计算至规模 30。其后续论文 arXiv:2603.29988v1 问题 8.1 重述同一首次出现序列。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 threshold_result 证明完整目标。",
+      "motivation": "原论文穷举至规模 30，已观察到的相邻首次出现规模之差依次为 1 至 7，由此提出三角数公式。",
+      "statement": "对每个正整数 $n$，令 $G_n$ 为以 $n$ 的所有整数分拆为顶点的图。如果能够通过从一个正部件向另一个不同的部件（也可以是新部件）转移一个单位、删除变为零的部件并重新排序，将一个分拆变为另一个不同的分拆，就在这两个顶点之间连边。\n\n对于分拆 $\\lambda\\vdash n$，令 $\\dim_{\\mathrm{loc}}(\\lambda)$ 为所有包含 $\\lambda$ 的团的最大顶点数减一。定义精确层与全局最大局部维数\n$$\nL_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\},\\qquad\n\\Delta(n)=\\max_{\\lambda\\vdash n}\\dim_{\\mathrm{loc}}(\\lambda).\n$$\n求精确阈值 $\\tau(r)=\\min\\{n\\ge 1:L_r(n)\\ne\\varnothing\\}$。是否对每个整数 $r\\ge 0$，此最小值均存在，且\n$$\n\\tau(r)=1+\\frac{r(r+1)}{2}?\n$$\n论文同时询问，对于每个 $n\\ge 1$，是否成立\n$$\n\\Delta(n)=\\max\\left\\{r\\in\\mathbb Z_{\\ge 0}:1+\\frac{r(r+1)}{2}\\le n\\right\\}?\n$$",
+      "title": "Lyudogovskiy 整数分拆图单纯形层阈值公式（猜想 5.1、问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-121044-4963-LyudogovskiySimplexThreshold",
+  "review_scope": {
+    "boundary_cases": "Rank zero and size one are included. Equal-sized part occurrences and the virtual zero recipient are allowed.",
+    "correspondence": {
+      "conclusion": "The threshold exists and equals the triangular number plus one for every rank. The global maximum equals the largest feasible triangular rank for every positive size.",
+      "correspondence": "The frozen Lean file gives the two formulas as a conjunction. The IsLeast assertion supplies both attainment and minimality. The finite rank bound preserves every feasible index.",
+      "definitions": "The graph uses native integer partitions and multiset unit transfers. Local dimension is the maximum clique size through the vertex minus one. Exact layers, thresholds and global maxima are built from this function.",
+      "hypotheses": "The size is a positive integer wherever it is quantified in the conclusion. The layer index is any nonnegative integer.",
+      "reviewer": "site-review-L5IrF4C2iNHV90NzHcqvZLD1lkkX1B-RbZA_iBjyJxw",
+      "scope": "This target is Conjecture 5.1 and Problem 6.1 in full. The first-occurrence family classification, adjacent-layer boundary threshold, and edgewise dimension jump are separate questions.",
+      "source_statement": "Fedor B. Lyudogovskiy, Simplex Stratification and Phase Boundaries in the Partition Graph, arXiv:2603.23228v1, Section 5.2 Conjecture 5.1 (p. 9) and Section 6 Problem 6.1 (p. 12). Definitions 2.1–2.4 (p. 3) and Proposition 3.1 (p. 4) fix the graph, local dimension, layers, extrema and positive-size convention."
+    },
+    "dependencies": "Definitions 2.1–2.4 and Proposition 3.1. The target uses Mathlib partitions, finite cliques and finite extrema. The separately compiled proof references the pinned TrureTuring theorem.",
+    "domains": "Positive natural sizes, all natural ranks, and every native integer partition of the relevant size.",
+    "nonvacuity": "A singleton is a clique through its vertex. Size one has a vertex, and zero is a feasible triangular rank for every positive size.",
+    "preparer": "site-publication-9e700eb97855c7dfa5bc29dd4b786b79ea0e24f1",
+    "reviewer": "site-review-L5IrF4C2iNHV90NzHcqvZLD1lkkX1B-RbZA_iBjyJxw",
+    "source_sha256": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a",
+    "target_digest": "2e38bd69c3716c99172e7989fae867a5aeed1b5d1545bfa5ebec1d5c171bcbe2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fedor B. Lyudogovskiy"
+    ],
+    "locator": "§5.2, Conjecture 5.1, p. 9, and §6, Problem 6.1 (Threshold formula), p. 12 (printed and PDF pages). Definitions 2.1–2.4, p. 3, and Proposition 3.1, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Lyudogovskiy proved the initial zero-layer facts in Proposition 3.1 and the local capacity formula and superlevel reduction in Propositions 3.4 and 3.6. Section 5 reports computations up to n = 30 and states the general formulas as Conjecture 5.1, repeated in Problem 6.1. TrureTuring’s threshold_result at the cited fixed revision proves both formulas for all ranks and positive sizes, including existence and leastness for the exact layer.",
+    "revision": "9e700eb97855c7dfa5bc29dd4b786b79ea0e24f1",
+    "sha256": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a"
+  },
+  "source_digest": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a",
+  "sources": {
+    "README.md": {
+      "sha256": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Tactic\n\n/-- A zero part is omitted, and a positive part contributes one occurrence. -/\ndef simplexPart (k : ℕ) : Multiset ℕ := if k = 0 then 0 else {k}\n\n/-- Transfer one unit from a positive occurrence to a distinct occurrence,\nallowing a virtual zero recipient. The common multiset retains every other part. -/\ndef simplexTransfer {n : ℕ} (p q : Nat.Partition n) : Prop :=\n  p ≠ q ∧ ∃ (s : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + simplexPart b + s ∧\n    q.parts = simplexPart a + {b + 1} + s\n\n/-- The elementary unit-transfer graph on partitions of n. -/\ndef simplexGraph (n : ℕ) : SimpleGraph (Nat.Partition n) where\n  Adj := simplexTransfer\n  symm := ⟨by\n    rintro p q ⟨hne, s, a, b, hp, hq⟩\n    refine ⟨hne.symm, s, b, a, ?_, ?_⟩\n    · simpa [add_comm, add_left_comm, add_assoc] using hq\n    · simpa [add_comm, add_left_comm, add_assoc] using hp⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- All finite cliques of the graph. -/\nnoncomputable def simplexCliques (n : ℕ) : Finset (Finset (Nat.Partition n)) := by\n  classical\n  exact Finset.univ.powerset.filter (fun s => (simplexGraph n).IsClique (s : Set (Nat.Partition n)))\n\n/-- Largest clique dimension through a partition. -/\nnoncomputable def simplexLocalDimension {n : ℕ} (p : Nat.Partition n) : ℕ :=\n  ((simplexCliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)\n\n/-- Exact local simplex dimension layer. -/\nnoncomputable def simplexLayer (r n : ℕ) : Finset (Nat.Partition n) :=\n  Finset.univ.filter (fun p => simplexLocalDimension p = r)\n\n/-- Maximum local simplex dimension over partitions of n. -/\nnoncomputable def simplexMaxDimension (n : ℕ) : ℕ :=\n  Finset.univ.sup (fun p : Nat.Partition n => simplexLocalDimension p)\n\n/-- First positive size of a nonempty exact layer. Existence is required below. -/\nnoncomputable def simplexThreshold (r : ℕ) : ℕ :=\n  sInf {n : ℕ | 0 < n ∧ (simplexLayer r n).Nonempty}\n\ndef simplexTriangular (r : ℕ) : ℕ := r * (r + 1) / 2\n\n/-- Lyudogovskiy, arXiv:2603.23228v1, Conjecture 5.1 and Problem 6.1. -/\ndef wishpool_target_prop : Prop :=\n  (∀ r : ℕ, simplexThreshold r = simplexTriangular r + 1 ∧\n    IsLeast {n : ℕ | 0 < n ∧ (simplexLayer r n).Nonempty} (simplexTriangular r + 1)) ∧\n  (∀ n : ℕ, 0 < n → simplexMaxDimension n =\n    ((Finset.range (n + 1)).filter (fun r => simplexTriangular r + 1 ≤ n)).sup id)\n",
+    "state": "preparing",
+    "target_digest": "2e38bd69c3716c99172e7989fae867a5aeed1b5d1545bfa5ebec1d5c171bcbe2"
+  },
+  "target_id": "proposition"
+}
