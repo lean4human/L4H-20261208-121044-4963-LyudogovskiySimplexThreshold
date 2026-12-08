@@ -24,6 +24,30 @@
           "value": "三角数阈值公式精确刻画整数分拆图中各局部单纯形维数的首次出现规模，并给出每个正整数规模的全局最大局部维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank zero and size one are included. Equal-sized part occurrences and the virtual zero recipient are allowed.",
+        "correspondence": {
+          "conclusion": "The threshold exists and equals the triangular number plus one for every rank. The global maximum equals the largest feasible triangular rank for every positive size.",
+          "correspondence": "The frozen Lean file gives the two formulas as a conjunction. The IsLeast assertion supplies both attainment and minimality. The finite rank bound preserves every feasible index.",
+          "definitions": "The graph uses native integer partitions and multiset unit transfers. Local dimension is the maximum clique size through the vertex minus one. Exact layers, thresholds and global maxima are built from this function.",
+          "hypotheses": "The size is a positive integer wherever it is quantified in the conclusion. The layer index is any nonnegative integer.",
+          "reviewer": "site-review-L5IrF4C2iNHV90NzHcqvZLD1lkkX1B-RbZA_iBjyJxw",
+          "scope": "This target is Conjecture 5.1 and Problem 6.1 in full. The first-occurrence family classification, adjacent-layer boundary threshold, and edgewise dimension jump are separate questions.",
+          "source_statement": "Fedor B. Lyudogovskiy, Simplex Stratification and Phase Boundaries in the Partition Graph, arXiv:2603.23228v1, Section 5.2 Conjecture 5.1 (p. 9) and Section 6 Problem 6.1 (p. 12). Definitions 2.1–2.4 (p. 3) and Proposition 3.1 (p. 4) fix the graph, local dimension, layers, extrema and positive-size convention."
+        },
+        "dependencies": "Definitions 2.1–2.4 and Proposition 3.1. The target uses Mathlib partitions, finite cliques and finite extrema. The separately compiled proof references the pinned TrureTuring theorem.",
+        "domains": "Positive natural sizes, all natural ranks, and every native integer partition of the relevant size.",
+        "evidence": {
+          "audit_sha256": "cdd16a7360811ea4d8f285ef1530ab0facefed9ae5ab7779f2f9a49e5e4bf12b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "062c4a7be27654a2fc1692d41435a631a10021ad0d07fd13b6c2ffadf12623fa"
+        },
+        "nonvacuity": "A singleton is a clique through its vertex. Size one has a vertex, and zero is a feasible triangular rank for every positive size.",
+        "preparer": "site-publication-9e700eb97855c7dfa5bc29dd4b786b79ea0e24f1",
+        "reviewer": "site-review-L5IrF4C2iNHV90NzHcqvZLD1lkkX1B-RbZA_iBjyJxw",
+        "source_sha256": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a",
+        "target_digest": "2e38bd69c3716c99172e7989fae867a5aeed1b5d1545bfa5ebec1d5c171bcbe2"
+      },
       "source": {
         "authors": [
           "Fedor B. Lyudogovskiy"
@@ -34,7 +58,7 @@
         "revision": "9e700eb97855c7dfa5bc29dd4b786b79ea0e24f1",
         "sha256": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e38bd69c3716c99172e7989fae867a5aeed1b5d1545bfa5ebec1d5c171bcbe2"
     }
   }
