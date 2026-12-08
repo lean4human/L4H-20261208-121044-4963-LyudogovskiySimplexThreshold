@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A virtual recipient creates a part of size one. A donor of size one disappears. The sole partition of one has no neighbor.",
+      "clause": "partition-graph",
+      "conclusion": "The two displayed multisets give exactly a unit transfer followed by reordering. The graph proves symmetry and excludes loops.",
+      "definitions": "The common residual multiset preserves untouched parts. The donor and recipient occupy distinct slots even when their sizes coincide. Zero represents an omitted part.",
+      "dependencies": "Section 2 introduces the partition graph and Proposition 3.1 explicitly uses transfers to a new row. Mathlib Nat.Partition stores positive parts with their multiplicities.",
+      "hypotheses": "The donor is positive, the recipient can be virtual, and the endpoints must be distinct.",
+      "nonvacuity": "The partitions (2) and (1,1) are joined by a legal transfer to a new row.",
+      "quantifiers": "For every positive size, the vertices are all partitions of that size and the transfer condition applies to each pair.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy posed both formulas in arXiv:2603.23228v1 on 24 March 2026. Proposition 3.1 establishes the zero-layer endpoint and Section 5 gives exhaustive computations through size 30. Problem 8.1 of the author's arXiv:2603.29988v1 asks for the same first-occurrence sequence. TrureTuring's separate theorem threshold_result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has dimension zero. Every clique counted through p has positive cardinality.",
+      "clause": "local-dimension",
+      "conclusion": "The local dimension is the largest cardinality minus one.",
+      "definitions": "The powerset of the finite vertex set filtered by SimpleGraph.IsClique enumerates precisely the cliques.",
+      "dependencies": "Definition 2.1 and Mathlib's finite powerset, clique predicate, and natural-number supremum.",
+      "hypotheses": "Membership of p in the clique is required.",
+      "nonvacuity": "The singleton containing p always supplies a clique, so the extremum is over a nonempty family.",
+      "quantifiers": "For each partition p, the finite supremum ranges over all cliques containing p.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy posed both formulas in arXiv:2603.23228v1 on 24 March 2026. Proposition 3.1 establishes the zero-layer endpoint and Section 5 gives exhaustive computations through size 30. Problem 8.1 of the author's arXiv:2603.29988v1 asks for the same first-occurrence sequence. TrureTuring's separate theorem threshold_result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero is included and is realized at size one under Proposition 3.1.",
+      "clause": "exact-layer",
+      "conclusion": "The layer is exactly the level set used in the original threshold question.",
+      "definitions": "Membership in the layer is equality to r.",
+      "dependencies": "Definitions 2.1 and 2.2 and Proposition 3.1.",
+      "hypotheses": "Partitions at the relevant size use the same graph and local dimension.",
+      "nonvacuity": "At size one the partition (1) belongs to layer zero.",
+      "quantifiers": "Every natural layer index and every vertex at the given size are included.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy posed both formulas in arXiv:2603.23228v1 on 24 March 2026. Proposition 3.1 establishes the zero-layer endpoint and Section 5 gives exhaustive computations through size 30. Problem 8.1 of the author's arXiv:2603.29988v1 asks for the same first-occurrence sequence. TrureTuring's separate theorem threshold_result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 this yields τ(0) = 1, as in Proposition 3.1.",
+      "clause": "threshold",
+      "conclusion": "IsLeast provides membership at the asserted size and a lower bound on all eligible sizes. The equality records the threshold value.",
+      "definitions": "The threshold is the natural-number infimum of the positive sizes for which the exact layer is nonempty. The triangular expression uses exact natural-number division.",
+      "dependencies": "Definition 2.4, Proposition 3.1, Conjecture 5.1 and Problem 6.1.",
+      "hypotheses": "A size is eligible precisely when it is positive and a partition of exact local dimension r exists.",
+      "nonvacuity": "Membership at the triangular size plus one supplies an attained threshold for each r.",
+      "quantifiers": "Every natural index r is included. Leastness compares against every positive n that realizes the exact layer.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy posed both formulas in arXiv:2603.23228v1 on 24 March 2026. Proposition 3.1 establishes the zero-layer endpoint and Section 5 gives exhaustive computations through size 30. Problem 8.1 of the author's arXiv:2603.29988v1 asks for the same first-occurrence sequence. TrureTuring's separate theorem threshold_result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the one-vertex graph has maximum dimension zero and the feasible rank set is {0}.",
+      "clause": "global-maximum",
+      "conclusion": "The largest local dimension equals the largest rank satisfying the stated triangular inequality.",
+      "definitions": "The left-hand side is the maximum local dimension among all partitions of n. Since r ≤ r(r + 1)/2, eligibility implies r < n and hence membership in range (n + 1).",
+      "dependencies": "Definition 2.3, Conjecture 5.1 and Problem 6.1. The second conjunct separately asserts the formula for every positive n.",
+      "hypotheses": "The size is positive. There is no assumption about contiguity of the realized layer spectrum.",
+      "nonvacuity": "The partition (n) witnesses a nonempty vertex set and the feasible rank set contains zero.",
+      "quantifiers": "The formula is required at every positive size, with all eligible nonnegative ranks represented in the finite range.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy posed both formulas in arXiv:2603.23228v1 on 24 March 2026. Proposition 3.1 establishes the zero-layer endpoint and Section 5 gives exhaustive computations through size 30. Problem 8.1 of the author's arXiv:2603.29988v1 asks for the same first-occurrence sequence. TrureTuring's separate theorem threshold_result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "062c4a7be27654a2fc1692d41435a631a10021ad0d07fd13b6c2ffadf12623fa",
+  "repository": "lean4human/L4H-20261208-121044-4963-LyudogovskiySimplexThreshold",
+  "reviewer_operation": "site-review-L5IrF4C2iNHV90NzHcqvZLD1lkkX1B-RbZA_iBjyJxw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Fedor B. Lyudogovskiy, Simplex Stratification and Phase Boundaries in the Partition Graph, arXiv:2603.23228v1, Section 5.2 Conjecture 5.1 (p. 9) and Section 6 Problem 6.1 (p. 12). Definitions 2.1–2.4 (p. 3) and Proposition 3.1 (p. 4) fix the graph, local dimension, layers, extrema and positive-size convention. The frozen English manuscript and publication input agree with the decoded bilingual request, and the frozen formal target is byte-identical to that request. The Lean definitions retain actual transfers, multiplicity, clique dimension and exact layers. The two universal clauses record both formulas and expressly require the threshold to be attained. The same first-occurrence sequence is n_r^first in Section 4.1 and Problem 8.1 of arXiv:2603.29988v1.",
+  "source_digest": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a",
+  "target_id": "proposition"
+}
