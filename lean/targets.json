@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-121044-4963-LyudogovskiySimplexThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $G_n$ be the graph on all integer partitions of $n$. Two distinct partitions are adjacent if one is obtained from the other by transferring one unit from a positive part occurrence to a distinct part occurrence (possibly a new part), omitting any zero remainder, and reordering the parts.\n\nFor a partition $\\lambda\\vdash n$, let $\\dim_{\\mathrm{loc}}(\\lambda)$ denote the largest clique cardinality among cliques containing $\\lambda$, minus one. Define the exact layer and the maximal local dimension by\n$$\nL_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\},\\qquad\n\\Delta(n)=\\max_{\\lambda\\vdash n}\\dim_{\\mathrm{loc}}(\\lambda).\n$$\nDetermine the exact threshold $\\tau(r)=\\min\\{n\\ge 1:L_r(n)\\ne\\varnothing\\}$. Is it true that for every integer $r\\ge 0$ the minimum exists and\n$$\n\\tau(r)=1+\\frac{r(r+1)}{2}?\n$$\nAs also asked in the paper, does one have for every $n\\ge 1$\n$$\n\\Delta(n)=\\max\\left\\{r\\in\\mathbb Z_{\\ge 0}:1+\\frac{r(r+1)}{2}\\le n\\right\\}?\n$$",
+          "title": "Lyudogovskiy’s simplex-layer threshold formula (Conjecture 5.1, Problem 6.1)",
+          "value": "The triangular threshold formula determines exactly when a new local simplex dimension first appears in the integer-partition graph and gives its global maximum dimension at every positive size."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $G_n$ 为以 $n$ 的所有整数分拆为顶点的图。如果能够通过从一个正部件向另一个不同的部件（也可以是新部件）转移一个单位、删除变为零的部件并重新排序，将一个分拆变为另一个不同的分拆，就在这两个顶点之间连边。\n\n对于分拆 $\\lambda\\vdash n$，令 $\\dim_{\\mathrm{loc}}(\\lambda)$ 为所有包含 $\\lambda$ 的团的最大顶点数减一。定义精确层与全局最大局部维数\n$$\nL_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\},\\qquad\n\\Delta(n)=\\max_{\\lambda\\vdash n}\\dim_{\\mathrm{loc}}(\\lambda).\n$$\n求精确阈值 $\\tau(r)=\\min\\{n\\ge 1:L_r(n)\\ne\\varnothing\\}$。是否对每个整数 $r\\ge 0$，此最小值均存在，且\n$$\n\\tau(r)=1+\\frac{r(r+1)}{2}?\n$$\n论文同时询问，对于每个 $n\\ge 1$，是否成立\n$$\n\\Delta(n)=\\max\\left\\{r\\in\\mathbb Z_{\\ge 0}:1+\\frac{r(r+1)}{2}\\le n\\right\\}?\n$$",
+          "title": "Lyudogovskiy 整数分拆图单纯形层阈值公式（猜想 5.1、问题 6.1）",
+          "value": "三角数阈值公式精确刻画整数分拆图中各局部单纯形维数的首次出现规模，并给出每个正整数规模的全局最大局部维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fedor B. Lyudogovskiy"
+        ],
+        "locator": "§5.2, Conjecture 5.1, p. 9, and §6, Problem 6.1 (Threshold formula), p. 12 (printed and PDF pages). Definitions 2.1–2.4, p. 3, and Proposition 3.1, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Lyudogovskiy proved the initial zero-layer facts in Proposition 3.1 and the local capacity formula and superlevel reduction in Propositions 3.4 and 3.6. Section 5 reports computations up to n = 30 and states the general formulas as Conjecture 5.1, repeated in Problem 6.1. TrureTuring’s threshold_result at the cited fixed revision proves both formulas for all ranks and positive sizes, including existence and leastness for the exact layer.",
+        "revision": "9e700eb97855c7dfa5bc29dd4b786b79ea0e24f1",
+        "sha256": "45812e166b38306158a31a26085b92c7ec53337bdd05628cfebd0d3ed0e5629a"
+      },
+      "state": "preparing",
+      "target_digest": "2e38bd69c3716c99172e7989fae867a5aeed1b5d1545bfa5ebec1d5c171bcbe2"
+    }
+  }
 }
